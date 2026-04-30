@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>Transmisión 2125</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbf8;
+  --sf:#ffffff;
+  --bd:rgba(15,23,42,.12);
+  --g:#0f766e;
+  --gd:rgba(15,118,110,.08);
+  --gm:rgba(15,118,110,.16);
+  --a:#a16207;
+  --ad:rgba(161,98,7,.10);
+  --r:#b91c1c;
+  --t:#0f172a;
+  --d:#475569;
+  --m:"Space Mono",monospace;
+  --s:"Crimson Pro",serif;
+  --shadow:none;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--s);
+  background:var(--bg);
+  color:var(--t);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.pg{max-width:760px;margin:0 auto;padding:36px 18px 84px}
+.pg::before{
+  content:"";
+  display:block;
+  height:3px;
+  width:72px;
+  background:var(--g);
+  border-radius:999px;
+  margin:0 0 18px;
+  opacity:.9;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 0 18px;
+  border-bottom:1px solid var(--bd);
+  margin-bottom:26px;
+  font-family:var(--m);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--d);
+}
+.lv{
+  color:var(--g);
+  background:transparent;
+  border:1px solid rgba(15,118,110,.28);
+  padding:5px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+.hd{
+  text-align:center;
+  padding:10px 0 18px;
+  margin-bottom:22px;
+}
+.hd h1{
+  font-family:var(--m);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--t);
+  margin-bottom:8px;
+}
+.hd p{font-size:15px;color:var(--d);letter-spacing:.1px}
+.hd p + p{margin-top:6px}
+
+.enc{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:0 0 18px;
+  margin-bottom:18px;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+.enc .tg{
+  position:absolute;
+  top:0;
+  right:0;
+  font-family:var(--m);
+  font-size:11px;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  color:var(--r);
+  background:transparent;
+  border:1px solid rgba(185,28,28,.22);
+  padding:4px 8px;
+  border-radius:999px;
+}
+.enc.ok .tg{
+  color:var(--g);
+  background:transparent;
+  border-color:rgba(15,118,110,.28);
+}
+.et{
+  font-family:var(--m);
+  font-size:13px;
+  line-height:1.85;
+  color:#334155;
+  word-break:break-all;
+  letter-spacing:1.2px;
+  padding-top:34px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--bd);
+}
+
+.hb{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:0 0 18px;
+  font-size:15px;
+  line-height:1.65;
+  color:#7c2d12;
+  margin-bottom:18px;
+  box-shadow:none;
+}
+.hb strong{color:var(--t)}
+.hb strong{font-weight:600}
+.hb code{
+  background:rgba(180,83,9,.10);
+  padding:2px 6px;
+  border-radius:8px;
+  font-family:var(--m);
+  font-size:12px;
+  color:var(--a);
+}
+
+.ir{display:flex;gap:10px;margin-bottom:8px}
+.ci{
+  flex:1;
+  background:var(--sf);
+  border:1px solid rgba(15,23,42,.18);
+  border-radius:10px;
+  padding:12px 14px;
+  font-family:var(--m);
+  font-size:16px;
+  letter-spacing:1px;
+  color:#0f172a;
+  outline:none;
+  box-shadow:none;
+}
+.ci:focus{border-color:rgba(15,118,110,.55);box-shadow:0 0 0 4px rgba(15,118,110,.10)}
+.ci::placeholder{color:var(--d);letter-spacing:.2px;text-transform:none;font-size:14px}
+
+.db{
+  background:var(--g);
+  border:1px solid rgba(15,118,110,.55);
+  border-radius:10px;
+  padding:12px 18px;
+  font-family:var(--m);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:#fff;
+  cursor:pointer;
+  outline:none;
+  box-shadow:none;
+}
+.db:hover{filter:brightness(1.03)}
+.db:active{transform:scale(.98)}
+.db:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.err{font-family:var(--m);font-size:12px;color:var(--r);min-height:18px;margin-bottom:4px}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#cbd5e1}
+.dot.f{background:rgba(185,28,28,.75)}
+
+.ht{
+  background:transparent;
+  border:1px dashed rgba(161,98,7,.55);
+  border-radius:999px;
+  padding:8px 14px;
+  font-family:var(--m);
+  font-size:12px;
+  color:#7c2d12;
+  cursor:pointer;
+  margin-top:12px;
+  letter-spacing:.8px;
+  display:inline-block;
+}
+.ht:hover{background:rgba(180,83,9,.06)}
+.eh{display:none;margin-top:10px;font-size:14px;color:#7c2d12;line-height:1.6}
+.eh.sh{display:block}
+
+.sc{display:none}
+.sc.sh{display:block;animation:fu .45s ease}
+
+.mb{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:18px 0;
+  margin-bottom:0;
+  box-shadow:none;
+  border-bottom:1px solid var(--bd);
+}
+.mb p{font-size:17px;line-height:1.7;color:#0f172a;margin-bottom:10px}
+.mb p:last-child{margin-bottom:0}
+.mb strong{color:#0b1220;font-weight:600}
+.mb em{color:var(--g);font-style:normal;font-weight:600}
+
+.nt{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:18px 0;
+  margin-bottom:0;
+  box-shadow:none;
+  border-bottom:1px solid var(--bd);
+}
+.nt .tl{
+  font-family:var(--m);
+  font-size:12px;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  color:var(--g);
+  margin-bottom:10px;
+}
+.nt p{font-size:17px;line-height:1.7;color:#0f172a}
+.nt p + p{margin-top:10px}
+
+.cc{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:18px 0;
+  text-align:center;
+  margin-bottom:0;
+  box-shadow:none;
+  border-bottom:1px solid var(--bd);
+}
+.ccl{font-family:var(--m);font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--d);margin-bottom:12px}
+.ct{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.cu{text-align:center;min-width:92px}
+.cn{font-family:var(--m);font-size:34px;font-weight:700;color:#0f172a;line-height:1}
+.cx{font-family:var(--m);font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--d);margin-top:6px}
+
+.cl{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  overflow:visible;
+  margin-bottom:0;
+  box-shadow:none;
+  padding:18px 0;
+  border-bottom:1px solid var(--bd);
+}
+.clh{
+  padding:0 0 10px;
+  border-bottom:none;
+  font-family:var(--m);
+  font-size:12px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:var(--a);
+  background:transparent;
+}
+.cli{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px dashed rgba(15,23,42,.14);
+  cursor:pointer;
+  user-select:none;
+}
+.cli:last-child{border-bottom:none}
+.cli:hover{background:transparent}
+.cli:active{background:transparent}
+.clc{
+  width:18px;
+  height:18px;
+  border:1.5px solid #94a3b8;
+  border-radius:6px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  color:#0f172a;
+}
+.cli.dn .clc{border-color:rgba(29,78,216,.55);background:var(--gd);color:var(--g)}
+.cli.dn .clt{text-decoration:line-through;color:#94a3b8}
+.clt{font-size:15px;color:#0f172a}
+
+.so{
+  text-align:center;
+  padding:18px 0 10px;
+  border-top:none;
+  margin-top:6px;
+}
+.so p{font-size:16px;color:var(--d);margin-bottom:8px}
+.so .nm{font-family:var(--m);font-size:14px;font-weight:700;color:#0f172a;letter-spacing:1.2px}
+
+.ft{text-align:center;margin-top:26px;font-family:var(--m);font-size:11px;color:var(--d);letter-spacing:1px}
+
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gl{0%{transform:translate(0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}100%{transform:translate(0)}}
+.glitch{animation:gl .08s linear 6}
+
+@media(max-width:520px){
+  .pg{padding:20px 14px 60px}
+  .top{flex-direction:column;align-items:flex-start}
+  .ir{flex-direction:column}
+  .db{width:100%}
+  .cn{font-size:30px}
+  .cu{min-width:84px}
+}
+
+@media print{
+  body{background:#fff}
+  .pg{max-width:none;padding:0}
+  .enc,.hb,.mb,.cc,.cl{box-shadow:none}
+  .db,.ht,.dots{display:none !important}
+  .lv{border:none;padding:0;background:transparent}
+}
+</style></head><body>
+<div class="pg">
+<div class="top"><span>Esc. Orbital Argentina</span><span class="lv">* señal activa</span></div>
+<div class="hd">
+<span style="font-size:34px;display:block;margin-bottom:10px">&#x1F4E1;</span>
+<h1>Transmisión interceptada</h1>
+<p>Origen: Estación Orbital Educativa - 2125</p>
+<p style="margin-top:6px;color:var(--r);font-size:12px;font-family:var(--m);letter-spacing:1px;text-transform:uppercase">Nivel de acceso: restringido</p>
+</div>
+
+<div class="enc" id="enc">
+<span class="tg" id="tag">CIFRADO</span>
+<div class="et" id="et">4d 49 53 49 4f 4e 20 43 41 42 49 4c 44 4f 20 32 2e 30 20 46 41 53 45 20 43 52 49 54 49 43 41 2e 20 45 4e 54 52 45 47 41 20 38 20 44 45 20 4d 41 59 4f 2e 20 50 52 45 50 41 52 45 4e 20 53 55 53 20 50 52 4f 50 55 45 53 54 41 53 2e 20 4c 41 20 48 49 53 54 4f 52 49 41 20 4e 4f 20 53 45 20 52 45 50 49 54 45</div>
+</div>
+
+<div class="hb">
+&#x1F512; <strong>Pista para descifrar:</strong><br><br>
+La clave es una palabra de 7 letras. Es lo que Michel Serres llama a la nueva generación que reinventa el mundo con sus pulgares. <br><br>
+<button class="ht" onclick="document.getElementById('h2').classList.toggle('sh')">&#x2753; Necesito otra pista</button>
+<div class="eh" id="h2">La protagonista del libro que leímos al inicio de la cursada. Escribe su nombre en minúsculas, sin tilde.</div>
+</div>
+
+<div style="margin-bottom:24px">
+<div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--d);margin-bottom:8px;font-family:var(--m)">Ingresar codigo de acceso</div>
+<div class="ir">
+<input class="ci" id="inp" type="text" placeholder="clave..." maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<button class="db" onclick="tryDecrypt()">Descifrar</button>
+</div>
+<div class="err" id="err"></div>
+<div class="dots" id="dots"></div>
+</div>
+
+<div class="sc" id="secret">
+
+<div class="mb">
+<p>&#x1F6A8; <strong>Transmisión decodificada con éxito.</strong></p>
+<p>Agentes de la <em>Misión Cabildo 2.0</em>, este es un recordatorio de alta prioridad.</p>
+</div>
+
+<div class="mb">
+<p>La entrega de su propuesta digital para el <strong>25 de mayo</strong> está programada para el <strong>viernes 8 de mayo</strong>.</p>
+<p>Ya hicieron su primer avance. Ahora necesitan <strong>completar y pulir</strong> su producción antes del próximo encuentro.</p>
+</div>
+
+<div class="nt">
+<div class="tl">&#x26A0;&#xFE0F; Importante</div>
+<p>Es importante que <strong>sigan el hilo de las actividades</strong> y no dejen tareas pendientes para el final.</p>
+<p>Es fundamental la <strong>dedicación</strong> y el <strong>trabajo sostenido</strong> para que sus propios avances se vean con claridad.</p>
+</div>
+
+<div class="cc">
+<div class="ccl">Cuenta regresiva para la entrega</div>
+<div class="ct">
+<div class="cu"><div class="cn" id="cd-d">-</div><div class="cx">dias</div></div>
+<div class="cu"><div class="cn" id="cd-h">-</div><div class="cx">horas</div></div>
+<div class="cu"><div class="cn" id="cd-m">-</div><div class="cx">min</div></div>
+<div class="cu"><div class="cn" id="cd-s">-</div><div class="cx">seg</div></div>
+</div>
+</div>
+
+<div class="mb">
+<p>Recuerden los criterios:</p>
+<p>&#x2022; Una <strong>herramienta digital</strong> (Canva, Genially, Padlet, Pika Labs, o la que elijan)<br>
+&#x2022; Una <strong>mirada original</strong> sobre el 25 de mayo<br>
+&#x2022; Un <strong>mensaje o historia</strong> que conecte con el presente</p>
+</div>
+
+<div class="cl">
+<div class="clh">Tu secuencia debe incluir</div>
+<div class="cli" onclick="this.classList.toggle('dn')"><div class="clc"></div><div class="clt">Nivel y curso al que esta dirigida la secuencia</div></div>
+<div class="cli" onclick="this.classList.toggle('dn')"><div class="clc"></div><div class="clt">Objetivo de aprendizaje claro</div></div>
+<div class="cli" onclick="this.classList.toggle('dn')"><div class="clc"></div><div class="clt">Actividad o escena pedagógica concreta (vinculada a la efeméride)</div></div>
+<div class="cli" onclick="this.classList.toggle('dn')"><div class="clc"></div><div class="clt">Herramienta digital utilizada (Genially, video, Canva, etc.)</div></div>
+<div class="cli" onclick="this.classList.toggle('dn')"><div class="clc"></div><div class="clt">Producto final (video, mural, afiche interactivo, podcast, infografía, etc.)</div></div>
+<div class="cli" onclick="this.classList.toggle('dn')"><div class="clc"></div><div class="clt">Subido al Padlet colaborativo de la clase</div></div>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--a);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)">
+<p style="font-family:var(--m);font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--a);margin-bottom:10px"><strong>&#x1F4D6; Antes de entregar, pensalo</strong></p>
+<p style="font-family:var(--s);font-size:17px;line-height:1.7;color:#334155;margin-bottom:12px">Area y Adell plantean que muchas veces la tecnología en la escuela solo produce un <em style="color:var(--a);font-style:normal;font-weight:600">cambio cosmético</em>: se hace lo mismo de siempre, pero en una pantalla.</p>
+<p style="font-family:var(--s);font-size:17px;line-height:1.7;color:#0f172a;margin-bottom:0"><strong>&#x00BF;Tu propuesta del Cabildo 2.0 realmente transforma la experiencia del 25 de mayo, o simplemente digitaliza el acto tradicional?</strong></p>
+</div>
+
+<div class="mb">
+<p>&#x1F4A1; <strong>Tip:</strong> Prioricen la <em>propuesta pedagógica</em>, la <em>creatividad</em> de la mirada y que la secuencia esté completa con todos los elementos.</p>
+</div>
+
+<div class="so">
+<p>La historia no se repite. Se reinventa.</p>
+<p>Y ustedes son parte de esa reescritura.</p>
+<div class="nm">LEONARDO</div>
+</div>
+</div>
+
+<div class="ft">IPESFA - Ushuaia, Tierra del Fuego - 2026 / 2125</div>
+</div>
+
+<script>
+var attempts = 0;
+var maxAttempts = 5;
+
+function tryDecrypt() {
+  var inp = document.getElementById('inp');
+  var val = inp.value.trim().toLowerCase();
+  var err = document.getElementById('err');
+  var dots = document.getElementById('dots');
+  
+  if (!val) { err.textContent = '> ingresa la clave'; return; }
+  
+  if (val === 'pulgarcita') {
+    err.textContent = '';
+    var enc = document.getElementById('enc');
+    var et = document.getElementById('et');
+    enc.classList.add('ok');
+    document.getElementById('tag').textContent = 'DESCIFRADO';
+    et.classList.add('glitch');
+    setTimeout(function() {
+      et.style.color = '#0f172a';
+      et.style.fontFamily = 'var(--s)';
+      et.style.fontSize = '17px';
+      et.style.wordBreak = 'normal';
+      et.style.letterSpacing = '.1px';
+      et.style.lineHeight = '1.7';
+      et.textContent = 'Misión Cabildo 2.0 - Fase crítica. Entrega: 8 de mayo. Preparen sus propuestas. La historia no se repite, se reinventa.';
+      et.classList.remove('glitch');
+    }, 700);
+    setTimeout(function() {
+      document.getElementById('secret').classList.add('sh');
+      document.getElementById('secret').scrollIntoView({behavior:'smooth',block:'start'});
+      startCountdown();
+    }, 1200);
+    inp.disabled = true;
+  } else {
+    attempts++;
+    err.textContent = '> clave incorrecta. intento ' + attempts + '/' + maxAttempts;
+    inp.value = '';
+    inp.classList.add('glitch');
+    setTimeout(function(){ inp.classList.remove('glitch'); }, 600);
+    var dot = document.createElement('div');
+    dot.className = 'dot f';
+    dots.appendChild(dot);
+    if (attempts >= maxAttempts) {
+      err.textContent = '> demasiados intentos. pista: es el nombre de un libro de Michel Serres';
+      inp.disabled = true;
+      setTimeout(function(){ inp.disabled = false; attempts = 0; dots.innerHTML = ''; err.textContent = '> reiniciado. intenta de nuevo'; }, 5000);
+    }
+  }
+}
+
+document.getElementById('inp').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') tryDecrypt();
+});
+
+function startCountdown() {
+  var target = new Date('2026-05-08T23:59:59-03:00');
+  function update() {
+    var now = new Date();
+    var diff = target - now;
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = h < 10 ? '0'+h : h;
+    document.getElementById('cd-m').textContent = m < 10 ? '0'+m : m;
+    document.getElementById('cd-s').textContent = s < 10 ? '0'+s : s;
+  }
+  update();
+  setInterval(update, 1000);
+}
+</script>
+</body></html>
