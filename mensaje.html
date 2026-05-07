@@ -348,15 +348,15 @@ body{
 
 <div class="hb">
 &#x1F512; <strong>Pista para descifrar:</strong><br><br>
-La clave es una palabra de 7 letras. Es lo que Michel Serres llama a la nueva generación que reinventa el mundo con sus pulgares. <br><br>
+La clave es una palabra de <strong>10 letras</strong>. Es lo que Michel Serres llama a la nueva generación que reinventa el mundo con sus pulgares. <br><br>
 <button class="ht" onclick="document.getElementById('h2').classList.toggle('sh')">&#x2753; Necesito otra pista</button>
-<div class="eh" id="h2">La protagonista del libro que leímos al inicio de la cursada. Escribe su nombre en minúsculas, sin tilde.</div>
+<div class="eh" id="h2">La protagonista del libro que leímos al inicio de la cursada. Escribe su nombre en minúsculas, sin tilde. La palabra tiene 10 letras.</div>
 </div>
 
 <div style="margin-bottom:24px">
 <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--d);margin-bottom:8px;font-family:var(--m)">Ingresar codigo de acceso</div>
 <div class="ir">
-<input class="ci" id="inp" type="text" placeholder="clave..." maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<input class="ci" id="inp" type="text" placeholder="10 letras, minúsculas..." maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 <button class="db" onclick="tryDecrypt()">Descifrar</button>
 </div>
 <div class="err" id="err"></div>
@@ -438,7 +438,7 @@ function tryDecrypt() {
   var err = document.getElementById('err');
   var dots = document.getElementById('dots');
   
-  if (!val) { err.textContent = '> ingresa la clave'; return; }
+  if (!val) { err.textContent = '> ingresa la clave (10 letras)'; return; }
   
   if (val === 'pulgarcita') {
     err.textContent = '';
@@ -473,7 +473,7 @@ function tryDecrypt() {
     dot.className = 'dot f';
     dots.appendChild(dot);
     if (attempts >= maxAttempts) {
-      err.textContent = '> demasiados intentos. pista: es el nombre de un libro de Michel Serres';
+      err.textContent = '> demasiados intentos. pista: libro de Michel Serres; la clave tiene 10 letras, minúsculas, sin tilde';
       inp.disabled = true;
       setTimeout(function(){ inp.disabled = false; attempts = 0; dots.innerHTML = ''; err.textContent = '> reiniciado. intenta de nuevo'; }, 5000);
     }
